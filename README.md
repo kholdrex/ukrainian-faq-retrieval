@@ -21,6 +21,11 @@ Measures: nDCG@10, Recall@1/10/100, MRR@10, the overlap of BM25 and BGE-M3 succe
 latency; paired bootstrap over questions and McNemar tests (`report.py`). `exploratory.py` holds the analyses added
 after the planned runs (tuned fusion weights, retrieval by the hypothetical answer alone); see `CHANGELOG.md`.
 
+Version 1.1.0 leaves the results of version 1.0.0 unchanged and adds three analyses (`PROTOCOL_SUPPLEMENT.md`):
+`supplement.py` counts the questions that BM25 and BGE-M3 answer within the top 100, `stability.py` redraws the
+additional answers of the 2,000 and 10,000 collections five times, and `latency_expanded.py` times BM25 over the
+expanded query.
+
 ## Data and models
 
 - [WebFAQ retrieval](https://huggingface.co/datasets/PaDaS-Lab/webfaq-retrieval), configurations `ukr-corpus`,
@@ -32,12 +37,16 @@ after the planned runs (tuned fusion weights, retrieval by the hypothetical answ
 ## Layout
 
 ```
-src/uafaq/      data, text normalisation, retrievers, expansion, experiment, exploratory, latency, report
+src/uafaq/      data, text normalisation, retrievers, expansion, experiment, exploratory, latency, report,
+                supplement, stability, latency_expanded
 data/           queries_test.jsonl, queries_dev.jsonl, pools.json
 results/        expansions.jsonl (generated answers with times), per_query.jsonl, summary.json, exploratory.json,
-                timings.jsonl, latency.json, growth.png
+                timings.jsonl, latency.json, growth.png; supplement.json, stability.json,
+                stability_per_query.jsonl, latency_expanded.json, latency_expanded_per_query.jsonl
 tests/          unit tests
 PROTOCOL.md     plan written before the runs; protocol_freeze.sha256 holds the hashes at that time
+PROTOCOL_SUPPLEMENT.md  plan of the supplementary analyses; supplement_freeze.sha256 holds the hashes of the plan
+                and of four source files
 CHANGELOG.md    changes after the plan
 ```
 
@@ -55,9 +64,20 @@ uv run --no-sync uafaq latency         # run on an otherwise idle machine
 uv run --no-sync uafaq report
 ```
 
+The supplementary analyses read the stored results, which `run` and `latency` overwrite. To reproduce the published
+numbers, run them on the stored files; `stability` and `latency-expanded` also need the corpus from `uafaq data`.
+
+```bash
+uv run --no-sync uafaq supplement        # reads results/per_query.jsonl
+uv run --no-sync uafaq stability         # loads mMiniLM; needs Ollama with bge-m3 for vectors missing from .cache/
+uv run --no-sync uafaq latency-expanded  # needs Ollama with bge-m3 and qwen2.5:7b-instruct; idle machine
+```
+
 Cached vectors in `.cache/` are checked against the exact list of texts but not against the encoder, so check the model
 digests above with `ollama list` before reusing them, or delete `.cache/` after a model update. `latency` does not time
-BM25 over the expanded query.
+BM25 over the expanded query; `latency-expanded` times it in a later session and repeats four timings of `latency`
+for comparison. Per-query times are stored in seconds, the summaries in milliseconds. `stability` first scores the two
+original small collections: all 16,000 stored ranks matched.
 
 ## License
 

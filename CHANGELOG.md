@@ -11,3 +11,11 @@
    machine; the expansion is now timed together with retrieval of the expanded query.
 3. Caches of vectors are validated by a fingerprint of the exact list of texts and their number of rows in every
    command; stored expansions are checked against the question text.
+4. Supplementary analyses during revision of the paper (2026-12-07); no result of version 1.0.0 is changed.
+   Section 1 of `PROTOCOL_SUPPLEMENT.md` describes analyses of the stored ranks whose values were already known;
+   sections 2 and 3 were fixed before their runs. `uafaq supplement` counts the questions that BM25 and BGE-M3 answer
+   within the top 100. `uafaq stability` redraws the additional answers of the 2,000 and 10,000 collections five times
+   (seeds 2027–2031) after reproducing the two original collections. `uafaq latency-expanded` times BM25 over the
+   expanded query, which version 1.0.0 did not time. In this later session the median generation time was 3.0 s
+   against 2.4 s in version 1.0.0; on the plain question the medians were 3.5 against 3.2 ms for BM25 and 35.9 against
+   34.8 ms for BGE-M3.
