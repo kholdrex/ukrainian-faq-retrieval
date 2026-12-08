@@ -6,5 +6,5 @@
   "description": "Code, LLM query expansions and analysis comparing BM25, character n-gram TF-IDF, multilingual MiniLM, BGE-M3, reciprocal rank fusion and LLM query expansion for Ukrainian FAQ retrieval on WebFAQ with 2,000 to 67,721 answers.",
   "license": "MIT",
   "keywords": ["retrieval-augmented generation", "dense retrieval", "BM25", "query expansion", "Ukrainian"],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

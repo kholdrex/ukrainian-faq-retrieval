@@ -1,6 +1,6 @@
 [project]
 name = "uafaq"
-version = "1.0.0"
+version = "1.1.0"
 description = "Lexical, dense, hybrid and LLM-expanded retrieval for Ukrainian FAQ answers"
 readme = "README.md"
 license = { text = "MIT" }
